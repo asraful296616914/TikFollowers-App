@@ -1,0 +1,15 @@
+{
+  "appId": "com.tikfollowers.app",
+  "appName": "TikFollowers",
+  "webDir": "www",
+  "server": {
+    "url": "https://tikfollowers.com/free-tiktok-like",
+    "cleartext": false,
+    "androidScheme": "https",
+    "allowNavigation": ["tikfollowers.com", "*.tikfollowers.com"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#ffffff"
+  }
+}
