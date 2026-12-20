@@ -37,6 +37,9 @@ jobs:
           sed -i "s/versionCode 1/versionCode $VERSION_CODE/; s/versionName \"1.0\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
           grep -n "versionCode\|versionName" android/app/build.gradle
 
+      - name: Patch Android app (site clean-up script)
+        run: python3 scripts/patch_android.py
+
       - name: Build release APK
         working-directory: android
         run: |
