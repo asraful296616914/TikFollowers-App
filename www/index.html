@@ -6,20 +6,152 @@ body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#
 header{text-align:center;padding:28px 0 18px}
 header img{width:64px;height:64px;border-radius:16px}
 h1{font-size:22px;margin:10px 0 2px}
-p{margin:0;color:#667;font-size:14px}
+h2{font-size:18px;margin:0 0 10px}
+p{margin:0 0 10px;color:#667;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:24px}
 a.card{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:22px 8px;text-decoration:none;color:#111;font-weight:600;box-shadow:0 2px 10px rgba(20,20,60,.07)}
 a.card:active{transform:scale(.97)}
 .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
 .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 12px 24px}
+.ov[hidden]{display:none}
+.box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:520px}
+.box input,.box select{width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:15px;margin:4px 0 8px}
+.box button{padding:10px 14px;border:0;border-radius:10px;background:#111;color:#fff;font-size:14px;font-weight:600}
+.box button.alt{background:#e9eaf2;color:#111}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.stat{background:#f6f7fb;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.stat small{color:#667}
+.chip{display:inline-block;background:#eef;border-radius:20px;padding:4px 10px;margin:2px;font-size:13px}
+.row2{display:flex;gap:8px}
+.urow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee;padding:8px 0}
+.urow small{color:#667}
+.bad{color:#d33;font-weight:600}
 </style></head><body>
-<header><img src='https://tikfollowers.com/theme/tikfollowers/media/favicon.svg?v=3' alt=''><h1>TikFollowers</h1><p>Free TikTok Growth Platform</p></header>
+<header><img id='logo' src='https://tikfollowers.com/theme/tikfollowers/media/favicon.svg?v=3' alt=''><h1>TikFollowers</h1><p>Free TikTok Growth Platform</p></header>
 <div class='grid'>
-<a class='card' href='https://tikfollowers.com/free-tiktok-like'><span class='ic' style='background:#ff2d55'><svg viewBox='0 0 24 24'><path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/></svg></span>Likes</a>
-<a class='card' href='https://tikfollowers.com/free-tiktok-video-views'><span class='ic' style='background:#2f80ed'><svg viewBox='0 0 24 24'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z'/><circle cx='12' cy='12' r='3'/></svg></span>Video Views</a>
-<a class='card' href='https://tikfollowers.com/free-tiktok-video-shares'><span class='ic' style='background:#00b894'><svg viewBox='0 0 24 24'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/></svg></span>Shares</a>
-<a class='card' href='https://tikfollowers.com/free-tiktok-comments'><span class='ic' style='background:#f2994a'><svg viewBox='0 0 24 24'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg></span>Comments</a>
-<a class='card' href='https://tikfollowers.com/free-tiktok-video-saves'><span class='ic' style='background:#9b51e0'><svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg></span>Saves</a>
-<a class='card' href='https://tikfollowers.com/free-tiktok-followers'><span class='ic' style='background:#25c0d3'><svg viewBox='0 0 24 24'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M20 8v6M23 11h-6'/></svg></span>Followers</a>
+<a class='card' data-b='likes' href='https://tikfollowers.com/free-tiktok-like'><span class='ic' style='background:#ff2d55'><svg viewBox='0 0 24 24'><path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/></svg></span>Likes</a>
+<a class='card' data-b='views' href='https://tikfollowers.com/free-tiktok-video-views'><span class='ic' style='background:#2f80ed'><svg viewBox='0 0 24 24'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z'/><circle cx='12' cy='12' r='3'/></svg></span>Video Views</a>
+<a class='card' data-b='shares' href='https://tikfollowers.com/free-tiktok-video-shares'><span class='ic' style='background:#00b894'><svg viewBox='0 0 24 24'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/></svg></span>Shares</a>
+<a class='card' data-b='comments' href='https://tikfollowers.com/free-tiktok-comments'><span class='ic' style='background:#f2994a'><svg viewBox='0 0 24 24'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg></span>Comments</a>
+<a class='card' data-b='saves' href='https://tikfollowers.com/free-tiktok-video-saves'><span class='ic' style='background:#9b51e0'><svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg></span>Saves</a>
+<a class='card' data-b='followers' href='https://tikfollowers.com/free-tiktok-followers'><span class='ic' style='background:#25c0d3'><svg viewBox='0 0 24 24'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M20 8v6M23 11h-6'/></svg></span>Followers</a>
 </div>
+<div id='ov' class='ov' hidden><div class='box' id='box'></div></div>
+<script src='config.js'></script>
+<script>
+(function(){
+var CFG=window.TF_CFG||{};
+var configured=!!(CFG.url&&CFG.key);
+var pass='';
+function $(s){return document.querySelector(s)}
+function esc(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML}
+function dev(){
+  var d=null;
+  try{d=localStorage.getItem('tf_device')}catch(e){}
+  if(!d){
+    d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('d'+Date.now().toString(36)+Math.random().toString(36).slice(2,14));
+    try{localStorage.setItem('tf_device',d)}catch(e){}
+  }
+  return d;
+}
+function rpc(fn,body){
+  return fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key,Authorization:'Bearer '+CFG.key},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()});
+}
+function show(html){$('#box').innerHTML=html;$('#ov').hidden=false}
+function hide(){$('#ov').hidden=true}
+function fmtEn(m){if(m<60)return m+' min';if(m<1440)return Math.floor(m/60)+' h '+(m%60)+' min';return Math.floor(m/1440)+' d '+Math.floor((m%1440)/60)+' h'}
+function fmtBn(m){if(m>=1440&&m%1440===0)return (m/1440)+' দিন';if(m>=60&&m%60===0)return (m/60)+' ঘণ্টা';return m+' মিনিট'}
+function fmtDate(s){try{return new Date(s).toLocaleString()}catch(e){return s}}
+
+var cards=document.querySelectorAll('a.card');
+for(var i=0;i<cards.length;i++){(function(a){
+  a.addEventListener('click',function(e){
+    if(!configured)return;
+    e.preventDefault();
+    var b=a.getAttribute('data-b'),href=a.getAttribute('href');
+    rpc('app_click',{p_device:dev(),p_button:b}).then(function(r){
+      if(r&&r.allowed){location.href=href;return}
+      if(r&&r.reason==='limit'){
+        var mins=Math.max(1,Math.ceil((new Date(r.retry_at)-Date.now())/60000));
+        show(`<h2>Limit reached</h2><p>You have used all your attempts for this period. Try again in ${fmtEn(mins)}.</p><div class='acts'><button data-act='close'>OK</button></div>`);
+      }else if(r&&r.reason==='blocked'){
+        show(`<h2>Access paused</h2><p>This device is not allowed to use this option right now.</p><div class='acts'><button data-act='close'>OK</button></div>`);
+      }else{
+        show(`<h2>Something went wrong</h2><p>Please try again.</p><div class='acts'><button data-act='close'>OK</button></div>`);
+      }
+    }).catch(function(){
+      if(b==='followers'){
+        show(`<h2>No connection</h2><p>Check your internet and try again.</p><div class='acts'><button data-act='close'>OK</button></div>`);
+      }else{location.href=href}
+    });
+  });
+})(cards[i])}
+
+var taps=0,tt=null;
+$('#logo').addEventListener('click',function(){
+  taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},2000);
+  if(taps>=5){taps=0;if(!configured){show(`<h2>অ্যাডমিন</h2><p>ডাটাবেস সেট করা নেই (config.js খালি)।</p><div class='acts'><button data-act='close'>বন্ধ</button></div>`)}else{showLogin('')}}
+});
+
+function showLogin(msg){
+  show(`<h2>অ্যাডমিন লগইন</h2><p class=bad>${esc(msg)}</p><input id='pw' type='password' placeholder='পাসওয়ার্ড'><div class='acts'><button data-act='login'>প্রবেশ</button><button class='alt' data-act='close'>বাতিল</button></div>`);
+}
+function load(){
+  rpc('admin_stats',{p_pass:pass}).then(function(r){
+    if(r&&r.error){pass='';showLogin('ভুল পাসওয়ার্ড (অথবা অনেকবার ভুল হয়েছে, ১০ মিনিট পরে আবার)');return}
+    render(r);
+  }).catch(function(){show(`<p class=bad>নেটওয়ার্ক সমস্যা</p><div class='acts'><button data-act='close'>বন্ধ</button></div>`)});
+}
+function call(fn,body){
+  rpc(fn,body).then(function(r){
+    if(r&&r.error==='bad_value'){alert('ভুল মান');}
+    load();
+  }).catch(function(){alert('নেটওয়ার্ক সমস্যা')});
+}
+function render(r){
+  var by=r.by_button||{};
+  var byHtml=Object.keys(by).map(function(k){return '<span class=chip>'+esc(k)+': '+by[k]+'</span>'}).join('');
+  var m=r.window_minutes,unit=1,val=m;
+  if(m%1440===0){unit=1440;val=m/1440}else if(m%60===0){unit=60;val=m/60}
+  var users=(r.users||[]).map(function(u){
+    var id=encodeURIComponent(u.device_id);
+    return `<div class='urow'><div><b>${esc(u.device_id.slice(0,8))}</b>${u.blocked?' <span class=bad>BLOCKED</span>':''}<br><small>শেষ: ${esc(fmtDate(u.last_seen))}<br>${esc(r.limit_button)}: ${u.used}/${r.limit_count} · মোট ক্লিক: ${u.total}</small></div><div class='acts'><button data-act='${u.blocked?'unblock':'block'}' data-id='${id}'>${u.blocked?'আনব্লক':'ব্লক'}</button><button class='alt' data-act='reset' data-id='${id}'>রিসেট</button></div></div>`;
+  }).join('');
+  show(`<h2>অ্যাডমিন প্যানেল</h2>
+  <div class='stats'><div class='stat'><b>${r.total_users}</b><small>মোট ইউজার</small></div><div class='stat'><b>${r.active_24h}</b><small>২৪ ঘণ্টায়</small></div><div class='stat'><b>${r.total_clicks}</b><small>মোট ক্লিক</small></div></div>
+  <div>${byHtml}</div>
+  <h2 style='margin-top:14px'>লিমিট (${esc(r.limit_button)} বাটন)</h2>
+  <p>বর্তমান: ${r.limit_count} বার / ${fmtBn(m)}</p>
+  <div class='row2'><input id='lc' type='number' min='0' value='${r.limit_count}'><input id='lw' type='number' min='1' value='${val}'><select id='lu'><option value='1'>মিনিট</option><option value='60'>ঘণ্টা</option><option value='1440'>দিন</option></select></div>
+  <div class='acts'><button data-act='save'>সেভ</button><button class='alt' data-act='resetall'>সবার রিসেট</button><button class='alt' data-act='refresh'>রিফ্রেশ</button><button class='alt' data-act='chpass'>পাসওয়ার্ড বদল</button><button class='alt' data-act='close'>বন্ধ</button></div>
+  <h2 style='margin-top:14px'>ইউজার (${(r.users||[]).length})</h2>${users||'<p>কেউ নেই</p>'}`);
+  $('#lu').value=String(unit);
+}
+
+$('#box').addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');
+  if(!t)return;
+  var act=t.getAttribute('data-act'),id=t.getAttribute('data-id');
+  id=id?decodeURIComponent(id):'';
+  if(act==='close'){hide();pass='';return}
+  if(act==='login'){pass=$('#pw').value;load();return}
+  if(act==='refresh'){load();return}
+  if(act==='save'){
+    var c=parseInt($('#lc').value,10),w=parseInt($('#lw').value,10)*parseInt($('#lu').value,10);
+    call('admin_set_limit',{p_pass:pass,p_count:c,p_window_minutes:w});return;
+  }
+  if(act==='block'||act==='unblock'){call('admin_set_blocked',{p_pass:pass,p_device:id,p_blocked:act==='block'});return}
+  if(act==='reset'){call('admin_reset_user',{p_pass:pass,p_device:id});return}
+  if(act==='resetall'){if(confirm('সব ইউজারের লিমিট রিসেট করবেন?')){call('admin_reset_all',{p_pass:pass})}return}
+  if(act==='chpass'){
+    var np=prompt('নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)');
+    if(np&&np.length>=6){rpc('admin_change_password',{p_pass:pass,p_new:np}).then(function(r){if(r&&r.ok){pass=np;alert('পাসওয়ার্ড বদলেছে')}else{alert('বদলানো যায়নি')}}).catch(function(){alert('নেটওয়ার্ক সমস্যা')})}
+    return;
+  }
+});
+})();
+</script>
 </body></html>
