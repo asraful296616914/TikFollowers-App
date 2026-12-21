@@ -12,6 +12,7 @@ pkg = re.search(r'package\s+([\w.]+);', main.read_text(encoding='utf-8')).group(
 src = '''package %s;
 
 import android.os.Bundle;
+import android.provider.Settings;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
@@ -32,12 +33,26 @@ public class MainActivity extends BridgeActivity {
                 }
             }
 
+            private void pinDevice(final WebView view, String url) {
+                if (url == null || !url.contains("localhost")) return;
+                String aid = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+                if (aid == null || aid.length() < 6) return;
+                final String id = "a-" + aid.replaceAll("[^A-Za-z0-9]", "");
+                String js = "(function(){try{if(localStorage.getItem('tf_device')!=='" + id
+                        + "'){localStorage.setItem('tf_device','" + id + "');return 'reload';}}catch(e){}return 'ok';})()";
+                view.evaluateJavascript(js, value -> {
+                    if (value != null && value.contains("reload")) {
+                        view.reload();
+                    }
+                });
+            }
+
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 String host = request.getUrl().getHost();
                 if (host != null && (host.contains("googlesyndication") || host.contains("doubleclick")
                         || host.contains("googleadservices") || host.contains("adservice.google")
-                        || host.contains("googletagservices"))) {
+                        || host.contains("googletagservices") || host.contains("fundingchoices"))) {
                     return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
                 }
                 return super.shouldInterceptRequest(view, request);
@@ -53,6 +68,7 @@ public class MainActivity extends BridgeActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 inject(view, url);
+                pinDevice(view, url);
             }
         });
     }
