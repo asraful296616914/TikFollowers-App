@@ -3,51 +3,76 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f6f7fb;color:#111;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-header{text-align:center;padding:28px 0 18px}
+body.hasb #app{padding-bottom:96px}
+header{text-align:center;padding:24px 0 14px}
 header img{width:64px;height:64px;border-radius:16px}
 h1{font-size:22px;margin:10px 0 2px}
 h2{font-size:18px;margin:0 0 10px}
 p{margin:0 0 10px;color:#667;font-size:14px}
+.hint{text-align:center}
+.err{color:#d33;font-weight:600;min-height:18px}
+.bad{color:#d33;font-weight:600}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:24px}
-a.card{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:22px 8px;text-decoration:none;color:#111;font-weight:600;box-shadow:0 2px 10px rgba(20,20,60,.07)}
-a.card:active{transform:scale(.97)}
+.card{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:22px 8px;color:#111;font-weight:600;box-shadow:0 2px 10px rgba(20,20,60,.07);text-align:center}
+.card:active{transform:scale(.97)}
+.card.off{opacity:.45}
+.card small{font-weight:400;color:#889;font-size:11px;margin-top:-6px}
 .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
 .ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 12px 24px}
+.box2{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 10px rgba(20,20,60,.07)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:10px;background:#eceef6;font-weight:600;font-size:14px}
+.tabs button.on{background:#111;color:#fff}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd;border-radius:10px;font-size:15px;margin:4px 0 8px;font-family:inherit}
+textarea{min-height:80px}
+button{font-family:inherit}
+.primary{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:#111;color:#fff;font-size:15px;font-weight:600;text-align:center;text-decoration:none;margin:8px 0}
+.sm{padding:8px 12px;font-size:13px;border:0;border-radius:10px;font-weight:600;background:#e9eaf2;color:#111}
+.me{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(20,20,60,.05)}
+.me small{color:#667}
+.banner{position:fixed;left:0;right:0;bottom:0;background:#fff4d6;color:#5a4300;padding:12px 16px calc(12px + env(safe-area-inset-bottom));font-size:14px;border-top:1px solid #f0d98a;text-align:center;z-index:5;white-space:pre-wrap}
+.banner[hidden]{display:none}
+.ov{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top) + 16px) 12px 24px;z-index:10}
 .ov[hidden]{display:none}
 .box{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:520px}
-.box input,.box select{width:100%;padding:10px;border:1px solid #ccd;border-radius:10px;font-size:15px;margin:4px 0 8px}
-.box button{padding:10px 14px;border:0;border-radius:10px;background:#111;color:#fff;font-size:14px;font-weight:600}
-.box button.alt{background:#e9eaf2;color:#111}
+.box button.b{padding:10px 14px;border:0;border-radius:10px;background:#111;color:#fff;font-size:14px;font-weight:600}
+.box button.b.alt{background:#e9eaf2;color:#111}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
 .stat{background:#f6f7fb;border-radius:12px;padding:10px;text-align:center}
 .stat b{display:block;font-size:20px}
 .stat small{color:#667}
-.chip{display:inline-block;background:#eef;border-radius:20px;padding:4px 10px;margin:2px;font-size:13px}
-.row2{display:flex;gap:8px}
-.urow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee;padding:8px 0}
+.urow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee;padding:10px 0}
 .urow small{color:#667}
-.bad{color:#d33;font-weight:600}
+.cnt{font-weight:700;white-space:nowrap}
+.chk{display:flex;align-items:center;gap:8px;margin:4px 0}
+.chk input{width:auto;margin:0}
+.lbl{font-size:13px;color:#556;margin-top:6px}
 </style></head><body>
-<header><img id='logo' src='https://tikfollowers.com/theme/tikfollowers/media/favicon.svg?v=3' alt=''><h1>TikFollowers</h1><p>Free TikTok Growth Platform</p></header>
-<div class='grid'>
-<a class='card' data-b='likes' href='https://tikfollowers.com/free-tiktok-like'><span class='ic' style='background:#ff2d55'><svg viewBox='0 0 24 24'><path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/></svg></span>Likes</a>
-<a class='card' data-b='views' href='https://tikfollowers.com/free-tiktok-video-views'><span class='ic' style='background:#2f80ed'><svg viewBox='0 0 24 24'><path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z'/><circle cx='12' cy='12' r='3'/></svg></span>Video Views</a>
-<a class='card' data-b='shares' href='https://tikfollowers.com/free-tiktok-video-shares'><span class='ic' style='background:#00b894'><svg viewBox='0 0 24 24'><circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/></svg></span>Shares</a>
-<a class='card' data-b='comments' href='https://tikfollowers.com/free-tiktok-comments'><span class='ic' style='background:#f2994a'><svg viewBox='0 0 24 24'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg></span>Comments</a>
-<a class='card' data-b='saves' href='https://tikfollowers.com/free-tiktok-video-saves'><span class='ic' style='background:#9b51e0'><svg viewBox='0 0 24 24'><path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/></svg></span>Saves</a>
-<a class='card' data-b='followers' href='https://tikfollowers.com/free-tiktok-followers'><span class='ic' style='background:#25c0d3'><svg viewBox='0 0 24 24'><path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M20 8v6M23 11h-6'/></svg></span>Followers</a>
-</div>
+<div id='app'></div>
+<div id='banner' class='banner' hidden></div>
 <div id='ov' class='ov' hidden><div class='box' id='box'></div></div>
 <script src='config.js'></script>
 <script>
 (function(){
 var CFG=window.TF_CFG||{};
 var configured=!!(CFG.url&&CFG.key);
-var pass='';
+var BASE='https://tikfollowers.com';
+var TOOLS=[
+{b:'likes',n:'Likes',c:'#ff2d55',u:'/free-tiktok-like',i:`<path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/>`},
+{b:'views',n:'Video Views',c:'#2f80ed',u:'/free-tiktok-video-views',i:`<path d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z'/><circle cx='12' cy='12' r='3'/>`},
+{b:'shares',n:'Shares',c:'#00b894',u:'/free-tiktok-video-shares',i:`<circle cx='18' cy='5' r='3'/><circle cx='6' cy='12' r='3'/><circle cx='18' cy='19' r='3'/><path d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/>`},
+{b:'comments',n:'Comments',c:'#f2994a',u:'/free-tiktok-comments',i:`<path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/>`},
+{b:'saves',n:'Saves',c:'#9b51e0',u:'/free-tiktok-video-saves',i:`<path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/>`},
+{b:'followers',n:'Followers',c:'#25c0d3',u:'/free-tiktok-followers',i:`<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M20 8v6M23 11h-6'/>`}
+];
+var ERR={bad_login:'Wrong username or password.',locked:'Too many attempts. Try again in 10 minutes.',username_taken:'This username is already taken.',bad_username:'Username must be 3-24 characters: letters, numbers, _ or .',bad_password:'Password must be at least 6 characters.',device_limit:'Too many accounts were created on this phone.',bad_device:'Device error. Please reopen the app.'};
+var token='';try{token=localStorage.getItem('tf_token')||''}catch(e){}
+var pub={banner_on:false,banner_text:'',telegram:'',enabled:['likes','views','shares','comments','saves','followers']};
+var me=null,mode='login',pass='',adm=null,curUser=null,taps=0,tt=null;
 function $(s){return document.querySelector(s)}
-function esc(s){var d=document.createElement('div');d.textContent=String(s);return d.innerHTML}
+function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
+function ea(s){return esc(s).split(String.fromCharCode(34)).join('&quot;').split(String.fromCharCode(39)).join('&#39;')}
 function dev(){
   var d=null;
   try{d=localStorage.getItem('tf_device')}catch(e){}
@@ -62,96 +87,161 @@ function rpc(fn,body){
 }
 function show(html){$('#box').innerHTML=html;$('#ov').hidden=false}
 function hide(){$('#ov').hidden=true}
-function fmtEn(m){if(m<60)return m+' min';if(m<1440)return Math.floor(m/60)+' h '+(m%60)+' min';return Math.floor(m/1440)+' d '+Math.floor((m%1440)/60)+' h'}
-function fmtBn(m){if(m>=1440&&m%1440===0)return (m/1440)+' দিন';if(m>=60&&m%60===0)return (m/60)+' ঘণ্টা';return m+' মিনিট'}
 function fmtDate(s){try{return new Date(s).toLocaleString()}catch(e){return s}}
+function head(){return `<header><img id='logo' src='${BASE}/theme/tikfollowers/media/favicon.svg?v=3' alt=''><h1>TikFollowers</h1><p>Free TikTok Growth Platform</p></header>`}
+function setBanner(){
+  var b=$('#banner');
+  if(pub.banner_on&&pub.banner_text){b.textContent=pub.banner_text;b.hidden=false;document.body.classList.add('hasb')}
+  else{b.hidden=true;document.body.classList.remove('hasb')}
+}
+function tgLink(){var v=(pub.telegram||'').trim();if(!v)return '';return v.indexOf('http')===0?v:'https://t.me/'+(v.charAt(0)==='@'?v.slice(1):v)}
+function tgBtn(){var u=tgLink();return u?`<a class='primary' href='${ea(u)}'>Contact on Telegram</a>`:''}
+function setToken(t){token=t;try{if(t)localStorage.setItem('tf_token',t);else localStorage.removeItem('tf_token')}catch(e){}}
+function msg(title,text,extra){show(`<h2>${esc(title)}</h2><p>${esc(text)}</p>${extra||''}<div class='acts'><button class='b alt' data-act='close'>OK</button></div>`)}
 
-var cards=document.querySelectorAll('a.card');
-for(var i=0;i<cards.length;i++){(function(a){
-  a.addEventListener('click',function(e){
-    if(!configured)return;
-    e.preventDefault();
-    var b=a.getAttribute('data-b'),href=a.getAttribute('href');
-    rpc('app_click',{p_device:dev(),p_button:b}).then(function(r){
-      if(r&&r.allowed){location.href=href;return}
-      if(r&&r.reason==='limit'){
-        var mins=Math.max(1,Math.ceil((new Date(r.retry_at)-Date.now())/60000));
-        show(`<h2>Limit reached</h2><p>You have used all your attempts for this period. Try again in ${fmtEn(mins)}.</p><div class='acts'><button data-act='close'>OK</button></div>`);
-      }else if(r&&r.reason==='blocked'){
-        show(`<h2>Access paused</h2><p>This device is not allowed to use this option right now.</p><div class='acts'><button data-act='close'>OK</button></div>`);
-      }else{
-        show(`<h2>Something went wrong</h2><p>Please try again.</p><div class='acts'><button data-act='close'>OK</button></div>`);
-      }
-    }).catch(function(){
-      if(b==='followers'){
-        show(`<h2>No connection</h2><p>Check your internet and try again.</p><div class='acts'><button data-act='close'>OK</button></div>`);
-      }else{location.href=href}
+function renderAuth(m){
+  var reg=mode==='reg';
+  $('#app').innerHTML=head()+`<div class='box2'><div class='tabs'><button data-act='tab-login' class='${reg?'':'on'}'>Login</button><button data-act='tab-reg' class='${reg?'on':''}'>Register</button></div><p class='err' id='aerr'>${esc(m||'')}</p><input id='f-user' placeholder='Username' autocapitalize='none' autocomplete='username'><input id='f-pass' type='password' placeholder='Password'>${reg?`<input id='f-name' placeholder='Your name (optional)'><input id='f-tg' placeholder='Telegram username (optional)' autocapitalize='none'>`:''}<button class='primary' data-act='${reg?'do-reg':'do-login'}'>${reg?'Create account':'Login'}</button><p class='hint'>Please log in to use the free tools.</p></div>`;
+  setBanner();
+}
+function renderHome(){
+  var en=pub.enabled||[];
+  var cards=TOOLS.map(function(t){var on=en.indexOf(t.b)>=0;return `<div class='card${on?'':' off'}' data-act='tool' data-b='${t.b}'><span class='ic' style='background:${t.c}'><svg viewBox='0 0 24 24'>${t.i}</svg></span>${t.n}${on?'':'<small>Not available today</small>'}</div>`}).join('');
+  $('#app').innerHTML=head()+`<div class='me'><div><b>${esc(me.name||me.username)}</b><br><small>Free uses: ${me.used} / ${me.limit}</small></div><button class='sm' data-act='logout'>Logout</button></div><div class='grid'>${cards}</div>`;
+  setBanner();
+}
+function init(){
+  if(!configured){$('#app').innerHTML=head()+`<p class='hint'>App is not configured.</p>`;return}
+  $('#app').innerHTML=head()+`<p class='hint'>Loading...</p>`;
+  rpc('public_info',{}).then(function(p){pub=p}).catch(function(){}).then(function(){
+    if(!token){renderAuth('');return}
+    return rpc('user_state',{p_token:token}).then(function(r){
+      if(!r||!r.ok){setToken('');renderAuth('');return}
+      me=r;pub={banner_on:r.banner_on,banner_text:r.banner_text,telegram:r.telegram,enabled:r.enabled};
+      renderHome();
     });
+  }).catch(function(){
+    $('#app').innerHTML=head()+`<p class='err hint'>No connection. Check your internet.</p><button class='primary' data-act='retry'>Retry</button>`;
   });
-})(cards[i])}
-
-var taps=0,tt=null;
-$('#logo').addEventListener('click',function(){
-  taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},2000);
-  if(taps>=5){taps=0;if(!configured){show(`<h2>অ্যাডমিন</h2><p>ডাটাবেস সেট করা নেই (config.js খালি)।</p><div class='acts'><button data-act='close'>বন্ধ</button></div>`)}else{showLogin('')}}
-});
-
-function showLogin(msg){
-  show(`<h2>অ্যাডমিন লগইন</h2><p class=bad>${esc(msg)}</p><input id='pw' type='password' placeholder='পাসওয়ার্ড'><div class='acts'><button data-act='login'>প্রবেশ</button><button class='alt' data-act='close'>বাতিল</button></div>`);
 }
-function load(){
-  rpc('admin_stats',{p_pass:pass}).then(function(r){
-    if(r&&r.error){pass='';showLogin('ভুল পাসওয়ার্ড (অথবা অনেকবার ভুল হয়েছে, ১০ মিনিট পরে আবার)');return}
-    render(r);
-  }).catch(function(){show(`<p class=bad>নেটওয়ার্ক সমস্যা</p><div class='acts'><button data-act='close'>বন্ধ</button></div>`)});
+function doAuth(kind){
+  var u=$('#f-user').value.trim(),p=$('#f-pass').value;
+  var call=kind==='login'?rpc('user_login',{p_username:u,p_password:p,p_device:dev()}):rpc('user_register',{p_username:u,p_password:p,p_name:($('#f-name')||{}).value||'',p_telegram:($('#f-tg')||{}).value||'',p_device:dev()});
+  call.then(function(r){
+    if(r&&r.ok){setToken(r.token);init();return}
+    $('#aerr').textContent=ERR[r&&r.error]||'Something went wrong. Try again.';
+  }).catch(function(){$('#aerr').textContent='No connection. Check your internet.'});
 }
-function call(fn,body){
+function logout(){rpc('user_logout',{p_token:token}).catch(function(){});setToken('');me=null;renderAuth('')}
+function tool(b){
+  var t=null;TOOLS.forEach(function(x){if(x.b===b)t=x});
+  if(!t)return;
+  rpc('app_click',{p_token:token,p_button:b}).then(function(r){
+    if(r.allowed){me.used=r.used;location.href=BASE+t.u;return}
+    if(r.reason==='unauthorized'){setToken('');renderAuth('Please log in again.');return}
+    if(r.reason==='limit'){me.used=r.used;me.limit=r.limit;renderHome();msg('Free limit finished','You have used all your free tries. To get more, please contact us on Telegram.',tgBtn());return}
+    if(r.reason==='blocked'){msg('Account paused','Your account is paused. Please contact us on Telegram.',tgBtn());return}
+    if(r.reason==='disabled'){msg('Not available','This option is not available today.');return}
+    msg('Error','Something went wrong. Please try again.');
+  }).catch(function(){msg('No connection','Check your internet and try again.')});
+}
+
+function showLogin(m){
+  show(`<h2>অ্যাডমিন লগইন</h2><p class='err'>${esc(m||'')}</p><input id='pw' type='password' placeholder='পাসওয়ার্ড'><div class='acts'><button class='b' data-act='adm-login'>প্রবেশ</button><button class='b alt' data-act='close'>বাতিল</button></div>`);
+}
+function loadAdmin(done){
+  rpc('admin_overview',{p_pass:pass}).then(function(r){
+    if(r&&r.error){pass='';adm=null;showLogin('ভুল পাসওয়ার্ড (অনেকবার ভুল হলে ১০ মিনিট পরে আবার চেষ্টা করুন)');return}
+    adm=r;if(done)done();
+  }).catch(function(){show(`<p class='bad'>নেটওয়ার্ক সমস্যা</p><div class='acts'><button class='b alt' data-act='close'>বন্ধ</button></div>`)});
+}
+function acall(fn,body){
   rpc(fn,body).then(function(r){
-    if(r&&r.error==='bad_value'){alert('ভুল মান');}
-    load();
+    if(r&&r.error==='unauthorized'){pass='';showLogin('সেশন শেষ, আবার পাসওয়ার্ড দিন');return}
+    if(r&&r.error){alert('ভুল মান')}
+    var keep=curUser;
+    loadAdmin(function(){if(keep!=null)renderUser(keep);else renderAdmin()});
+    rpc('public_info',{}).then(function(p){pub=p;setBanner();if(me&&$('#app .grid'))renderHome()}).catch(function(){});
   }).catch(function(){alert('নেটওয়ার্ক সমস্যা')});
 }
-function render(r){
-  var by=r.by_button||{};
-  var byHtml=Object.keys(by).map(function(k){return '<span class=chip>'+esc(k)+': '+by[k]+'</span>'}).join('');
-  var m=r.window_minutes,unit=1,val=m;
-  if(m%1440===0){unit=1440;val=m/1440}else if(m%60===0){unit=60;val=m/60}
-  var users=(r.users||[]).map(function(u){
-    var id=encodeURIComponent(u.device_id);
-    return `<div class='urow'><div><b>${esc(u.device_id.slice(0,8))}</b>${u.blocked?' <span class=bad>BLOCKED</span>':''}<br><small>শেষ: ${esc(fmtDate(u.last_seen))}<br>${esc(r.limit_button)}: ${u.used}/${r.limit_count} · মোট ক্লিক: ${u.total}</small></div><div class='acts'><button data-act='${u.blocked?'unblock':'block'}' data-id='${id}'>${u.blocked?'আনব্লক':'ব্লক'}</button><button class='alt' data-act='reset' data-id='${id}'>রিসেট</button></div></div>`;
-  }).join('');
+function renderAdmin(){
+  curUser=null;
+  var r=adm,s=r.settings,en=s.enabled||[];
+  var chk=TOOLS.map(function(t){return `<label class='chk'><input type='checkbox' class='s-en' data-b='${t.b}' ${en.indexOf(t.b)>=0?'checked':''}> ${t.n}</label>`}).join('');
+  var users=(r.users||[]).map(function(u){return `<div class='urow' data-act='auser' data-id='${u.id}'><div><b>${esc(u.username)}</b>${u.blocked?' <span class=bad>BLOCKED</span>':''}<br><small>${esc(u.full_name)}${u.telegram?' · '+esc(u.telegram):''}</small></div><div class='cnt'>${u.used}/${u.limit}</div></div>`}).join('');
   show(`<h2>অ্যাডমিন প্যানেল</h2>
   <div class='stats'><div class='stat'><b>${r.total_users}</b><small>মোট ইউজার</small></div><div class='stat'><b>${r.active_24h}</b><small>২৪ ঘণ্টায়</small></div><div class='stat'><b>${r.total_clicks}</b><small>মোট ক্লিক</small></div></div>
-  <div>${byHtml}</div>
-  <h2 style='margin-top:14px'>লিমিট (${esc(r.limit_button)} বাটন)</h2>
-  <p>বর্তমান: ${r.limit_count} বার / ${fmtBn(m)}</p>
-  <div class='row2'><input id='lc' type='number' min='0' value='${r.limit_count}'><input id='lw' type='number' min='1' value='${val}'><select id='lu'><option value='1'>মিনিট</option><option value='60'>ঘণ্টা</option><option value='1440'>দিন</option></select></div>
-  <div class='acts'><button data-act='save'>সেভ</button><button class='alt' data-act='resetall'>সবার রিসেট</button><button class='alt' data-act='refresh'>রিফ্রেশ</button><button class='alt' data-act='chpass'>পাসওয়ার্ড বদল</button><button class='alt' data-act='close'>বন্ধ</button></div>
-  <h2 style='margin-top:14px'>ইউজার (${(r.users||[]).length})</h2>${users||'<p>কেউ নেই</p>'}`);
-  $('#lu').value=String(unit);
+  <h2 style='margin-top:12px'>সেটিংস</h2>
+  <div class='lbl'>ফ্রি লিমিট (নতুন ইউজার মোট কতবার ক্লিক করতে পারবে)</div><input id='s-def' type='number' min='0'>
+  <div class='lbl'>টেলিগ্রাম আইডি বা লিংক (যেমন @yourname)</div><input id='s-tg' autocapitalize='none'>
+  <div class='lbl'>আজকে কোন কোন বাটন চালু থাকবে</div>${chk}
+  <div class='lbl'>নিচের ব্যানারের লেখা (সতর্কবার্তা/ঘোষণা)</div><textarea id='s-bn'></textarea>
+  <label class='chk'><input type='checkbox' id='s-bon'> ব্যানার দেখাও</label>
+  <div class='acts'><button class='b' data-act='save'>সেভ করুন</button></div>
+  <h2 style='margin-top:12px'>ইউজার (${(r.users||[]).length})</h2>${users||'<p>এখনো কেউ নেই</p>'}
+  <div class='acts'><button class='b alt' data-act='refresh'>রিফ্রেশ</button><button class='b alt' data-act='chpass'>পাসওয়ার্ড বদল</button><button class='b alt' data-act='close'>বন্ধ</button></div>`);
+  $('#s-def').value=s.default_limit;$('#s-tg').value=s.telegram||'';$('#s-bn').value=s.banner_text||'';$('#s-bon').checked=!!s.banner_on;
+}
+function renderUser(id){
+  var u=null;(adm.users||[]).forEach(function(x){if(String(x.id)===String(id))u=x});
+  if(!u){renderAdmin();return}
+  curUser=u.id;
+  var ck=Object.keys(u.clicks||{}).map(function(k){return k+': '+u.clicks[k]}).join(', ')||'—';
+  show(`<h2>${esc(u.username)}${u.blocked?' <span class=bad>BLOCKED</span>':''}</h2>
+  <p>নাম: ${esc(u.full_name)||'—'}<br>টেলিগ্রাম: ${esc(u.telegram)||'—'}<br>জয়েন: ${esc(fmtDate(u.created_at))}<br>শেষ দেখা: ${esc(fmtDate(u.last_seen))}<br>ব্যবহার: ${u.used} / লিমিট ${u.limit}${u.limit_override==null?' (ডিফল্ট)':''}<br>ক্লিক: ${esc(ck)}</p>
+  <div class='lbl'>মোট কতবার ক্লিক করতে পারবে</div><input id='u-lim' type='number' min='0'>
+  <div class='acts'><button class='b' data-act='u-setlim'>লিমিট সেট</button><button class='b alt' data-act='u-deflim'>ডিফল্ট লিমিট</button></div>
+  <div class='acts'><button class='b alt' data-act='u-reset'>ব্যবহার রিসেট</button><button class='b alt' data-act='${u.blocked?'u-unblock':'u-block'}'>${u.blocked?'আনব্লক':'ব্লক'}</button><button class='b alt' data-act='u-pass'>পাসওয়ার্ড বদল</button></div>
+  <div class='acts'><button class='b alt' data-act='u-del'>ইউজার মুছুন</button><button class='b' data-act='back'>ফিরে যান</button></div>`);
+  $('#u-lim').value=u.limit;
 }
 
-$('#box').addEventListener('click',function(e){
-  var t=e.target.closest('[data-act]');
+document.addEventListener('click',function(e){
+  if(e.target&&e.target.id==='logo'){
+    taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},2000);
+    if(taps>=5){taps=0;if(!configured)return;if(pass){loadAdmin(renderAdmin)}else{showLogin('')}}
+    return;
+  }
+  var t=e.target.closest?e.target.closest('[data-act]'):null;
   if(!t)return;
   var act=t.getAttribute('data-act'),id=t.getAttribute('data-id');
-  id=id?decodeURIComponent(id):'';
-  if(act==='close'){hide();pass='';return}
-  if(act==='login'){pass=$('#pw').value;load();return}
-  if(act==='refresh'){load();return}
+  if(act==='tab-login'){mode='login';renderAuth('');return}
+  if(act==='tab-reg'){mode='reg';renderAuth('');return}
+  if(act==='do-login'){doAuth('login');return}
+  if(act==='do-reg'){doAuth('reg');return}
+  if(act==='tool'){tool(t.getAttribute('data-b'));return}
+  if(act==='logout'){logout();return}
+  if(act==='retry'){init();return}
+  if(act==='close'){hide();return}
+  if(act==='adm-login'){pass=$('#pw').value;loadAdmin(renderAdmin);return}
+  if(act==='refresh'){loadAdmin(function(){if(curUser!=null)renderUser(curUser);else renderAdmin()});return}
+  if(act==='auser'){renderUser(id);return}
+  if(act==='back'){renderAdmin();return}
   if(act==='save'){
-    var c=parseInt($('#lc').value,10),w=parseInt($('#lw').value,10)*parseInt($('#lu').value,10);
-    call('admin_set_limit',{p_pass:pass,p_count:c,p_window_minutes:w});return;
+    var en=[].slice.call(document.querySelectorAll('.s-en')).filter(function(c){return c.checked}).map(function(c){return c.getAttribute('data-b')}).join(',');
+    acall('admin_save_settings',{p_pass:pass,p_default_limit:parseInt($('#s-def').value,10),p_telegram:$('#s-tg').value,p_banner_text:$('#s-bn').value,p_banner_on:$('#s-bon').checked,p_enabled:en});
+    return;
   }
-  if(act==='block'||act==='unblock'){call('admin_set_blocked',{p_pass:pass,p_device:id,p_blocked:act==='block'});return}
-  if(act==='reset'){call('admin_reset_user',{p_pass:pass,p_device:id});return}
-  if(act==='resetall'){if(confirm('সব ইউজারের লিমিট রিসেট করবেন?')){call('admin_reset_all',{p_pass:pass})}return}
+  if(act==='u-setlim'){acall('admin_set_user_limit',{p_pass:pass,p_user:curUser,p_limit:parseInt($('#u-lim').value,10)});return}
+  if(act==='u-deflim'){acall('admin_set_user_limit',{p_pass:pass,p_user:curUser,p_limit:-1});return}
+  if(act==='u-reset'){acall('admin_reset_usage',{p_pass:pass,p_user:curUser});return}
+  if(act==='u-block'||act==='u-unblock'){acall('admin_set_blocked',{p_pass:pass,p_user:curUser,p_blocked:act==='u-block'});return}
+  if(act==='u-pass'){
+    var np=prompt('ইউজারের নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)');
+    if(np&&np.length>=6){acall('admin_set_user_password',{p_pass:pass,p_user:curUser,p_new:np})}
+    return;
+  }
+  if(act==='u-del'){
+    if(confirm('এই ইউজারকে মুছে ফেলবেন?')){var keep=curUser;curUser=null;acall('admin_delete_user',{p_pass:pass,p_user:keep})}
+    return;
+  }
   if(act==='chpass'){
-    var np=prompt('নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)');
-    if(np&&np.length>=6){rpc('admin_change_password',{p_pass:pass,p_new:np}).then(function(r){if(r&&r.ok){pass=np;alert('পাসওয়ার্ড বদলেছে')}else{alert('বদলানো যায়নি')}}).catch(function(){alert('নেটওয়ার্ক সমস্যা')})}
+    var np2=prompt('নতুন অ্যাডমিন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)');
+    if(np2&&np2.length>=6){rpc('admin_change_password',{p_pass:pass,p_new:np2}).then(function(r){if(r&&r.ok){pass=np2;alert('পাসওয়ার্ড বদলেছে')}else{alert('বদলানো যায়নি')}}).catch(function(){alert('নেটওয়ার্ক সমস্যা')})}
     return;
   }
 });
+init();
 })();
 </script>
 </body></html>
