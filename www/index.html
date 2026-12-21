@@ -12,7 +12,7 @@ p{margin:0 0 10px;color:#667;font-size:14px}
 .hint{text-align:center}
 .err{color:#d33;font-weight:600;min-height:18px}
 .bad{color:#d33;font-weight:600}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px}
 .card{display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:22px 8px;color:#111;font-weight:600;box-shadow:0 2px 10px rgba(20,20,60,.07);text-align:center}
 .card:active{transform:scale(.97)}
 .card.off{opacity:.45}
@@ -57,6 +57,7 @@ button{font-family:inherit}
 (function(){
 var CFG=window.TF_CFG||{};
 var configured=!!(CFG.url&&CFG.key);
+var AD={id:(CFG.ads&&CFG.ads.rewarded)||'',testing:!!(CFG.ads&&CFG.ads.testing)};
 var BASE='https://tikfollowers.com';
 var TOOLS=[
 {b:'likes',n:'Likes',c:'#ff2d55',u:'/free-tiktok-like',i:`<path d='M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z'/>`},
@@ -66,10 +67,10 @@ var TOOLS=[
 {b:'saves',n:'Saves',c:'#9b51e0',u:'/free-tiktok-video-saves',i:`<path d='M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z'/>`},
 {b:'followers',n:'Followers',c:'#25c0d3',u:'/free-tiktok-followers',i:`<path d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M20 8v6M23 11h-6'/>`}
 ];
-var ERR={bad_login:'Wrong username or password.',locked:'Too many attempts. Try again in 10 minutes.',username_taken:'This username is already taken.',bad_username:'Username must be 3-24 characters: letters, numbers, _ or .',bad_password:'Password must be at least 6 characters.',device_limit:'Too many accounts were created on this phone.',bad_device:'Device error. Please reopen the app.'};
+var ERR={bad_login:'Wrong username or password.',locked:'Too many attempts. Try again in 10 minutes.',username_taken:'This username is already taken.',bad_username:'Username must be 3-24 characters: letters, numbers, _ or .',bad_password:'Password must be at least 6 characters.',device_limit:'This phone already has an account. Please log in with it.',bad_device:'Device error. Please reopen the app.'};
 var token='';try{token=localStorage.getItem('tf_token')||''}catch(e){}
 var pub={banner_on:false,banner_text:'',telegram:'',enabled:['likes','views','shares','comments','saves','followers']};
-var me=null,mode='login',pass='',adm=null,curUser=null,taps=0,tt=null;
+var me=null,mode='login',pass='',adm=null,curUser=null,taps=0,tt=null,busy=false;
 function $(s){return document.querySelector(s)}
 function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML}
 function ea(s){return esc(s).split(String.fromCharCode(34)).join('&quot;').split(String.fromCharCode(39)).join('&#39;')}
@@ -107,7 +108,7 @@ function renderAuth(m){
 function renderHome(){
   var en=pub.enabled||[];
   var cards=TOOLS.map(function(t){var on=en.indexOf(t.b)>=0;return `<div class='card${on?'':' off'}' data-act='tool' data-b='${t.b}'><span class='ic' style='background:${t.c}'><svg viewBox='0 0 24 24'>${t.i}</svg></span>${t.n}${on?'':'<small>Not available today</small>'}</div>`}).join('');
-  $('#app').innerHTML=head()+`<div class='me'><div><b>${esc(me.name||me.username)}</b><br><small>Free uses: ${me.used} / ${me.limit}</small></div><button class='sm' data-act='logout'>Logout</button></div><div class='grid'>${cards}</div>`;
+  $('#app').innerHTML=head()+`<div class='me'><div><b>${esc(me.name||me.username)}</b><br><small>Free uses: ${me.used} / ${me.limit}</small></div><button class='sm' data-act='logout'>Logout</button></div><div class='grid'>${cards}</div><p class='hint'>Watch a short video to unlock each free use.</p>`;
   setBanner();
 }
 function init(){
@@ -133,17 +134,55 @@ function doAuth(kind){
   }).catch(function(){$('#aerr').textContent='No connection. Check your internet.'});
 }
 function logout(){rpc('user_logout',{p_token:token}).catch(function(){});setToken('');me=null;renderAuth('')}
+
+function showRewarded(){
+  return new Promise(function(resolve){
+    var A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.AdMob;
+    if(!A||!AD.id){resolve('noad');return}
+    var got=false,shown=false,done=false,hs=[],timer=null;
+    function fin(r){
+      if(done)return;done=true;clearTimeout(timer);
+      hs.forEach(function(h){try{h.remove()}catch(e){}});
+      resolve(r);
+    }
+    function on(ev,fn){try{var p=A.addListener(ev,fn);if(p&&p.then)p.then(function(h){hs.push(h);if(done){try{h.remove()}catch(e){}}})}catch(e){}}
+    on('onRewardedVideoAdShowed',function(){shown=true});
+    on('onRewardedVideoAdReward',function(){got=true});
+    on('onRewardedVideoAdDismissed',function(){fin(got?'ok':'skipped')});
+    on('onRewardedVideoAdFailedToLoad',function(){fin('noad')});
+    on('onRewardedVideoAdFailedToShow',function(){fin('noad')});
+    timer=setTimeout(function(){fin(got?'ok':(shown?'skipped':'noad'))},180000);
+    A.initialize({initializeForTesting:AD.testing}).catch(function(){}).then(function(){
+      return A.prepareRewardVideoAd({adId:AD.id,isTesting:AD.testing});
+    }).then(function(){
+      return A.showRewardVideoAd();
+    }).then(function(r){if(r)got=true}).catch(function(){if(!shown)fin('noad')});
+  });
+}
+function denied(r){
+  if(r.reason==='unauthorized'){setToken('');renderAuth('Please log in again.');return}
+  if(r.reason==='limit'){me.used=r.used;me.limit=r.limit;renderHome();msg('Free limit finished','You have used all your free tries. To get more, please contact us on Telegram.',tgBtn());return}
+  if(r.reason==='blocked'){msg('Account paused','Your account is paused. Please contact us on Telegram.',tgBtn());return}
+  if(r.reason==='disabled'){msg('Not available','This option is not available today.');return}
+  msg('Error','Something went wrong. Please try again.');
+}
 function tool(b){
+  if(busy)return;
   var t=null;TOOLS.forEach(function(x){if(x.b===b)t=x});
   if(!t)return;
-  rpc('app_click',{p_token:token,p_button:b}).then(function(r){
-    if(r.allowed){me.used=r.used;location.href=BASE+t.u;return}
-    if(r.reason==='unauthorized'){setToken('');renderAuth('Please log in again.');return}
-    if(r.reason==='limit'){me.used=r.used;me.limit=r.limit;renderHome();msg('Free limit finished','You have used all your free tries. To get more, please contact us on Telegram.',tgBtn());return}
-    if(r.reason==='blocked'){msg('Account paused','Your account is paused. Please contact us on Telegram.',tgBtn());return}
-    if(r.reason==='disabled'){msg('Not available','This option is not available today.');return}
-    msg('Error','Something went wrong. Please try again.');
-  }).catch(function(){msg('No connection','Check your internet and try again.')});
+  busy=true;
+  rpc('app_can_click',{p_token:token,p_button:b}).then(function(r){
+    if(!r.allowed){busy=false;denied(r);return}
+    show(`<h2>Watch a short video</h2><p>Watch the full video to continue. It takes about 30 seconds.</p>`);
+    return showRewarded().then(function(res){
+      if(res==='skipped'){busy=false;msg('Video not finished','Please watch the full video to continue.');return}
+      return rpc('app_click',{p_token:token,p_button:b}).then(function(r2){
+        busy=false;
+        if(r2.allowed){me.used=r2.used;hide();location.href=BASE+t.u;return}
+        denied(r2);
+      });
+    });
+  }).catch(function(){busy=false;msg('No connection','Check your internet and try again.')});
 }
 
 function showLogin(m){

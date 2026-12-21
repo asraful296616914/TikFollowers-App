@@ -1,4 +1,5 @@
 import json
+import os
 import pathlib
 import re
 
@@ -77,3 +78,20 @@ public class MainActivity extends BridgeActivity {
 
 main.write_text(src, encoding='utf-8')
 print('Patched', main)
+
+# AdMob: application id in the manifest (Google test id unless ADMOB_APP_ID is set)
+app_id = os.environ.get('ADMOB_APP_ID') or 'ca-app-pub-3940256099942544~3347511713'
+manifest = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+m = manifest.read_text(encoding='utf-8')
+if 'com.google.android.gms.ads.APPLICATION_ID' not in m:
+    meta = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="' + app_id + '"/>'
+    m = m.replace('</application>', '    ' + meta + '\n    </application>')
+    manifest.write_text(m, encoding='utf-8')
+    print('Manifest patched with AdMob app id')
+
+# Google Mobile Ads SDK needs minSdk 23
+variables = pathlib.Path('android/variables.gradle')
+v = variables.read_text(encoding='utf-8')
+v = re.sub(r'minSdkVersion\s*=\s*\d+', 'minSdkVersion = 23', v)
+variables.write_text(v, encoding='utf-8')
+print('minSdkVersion set to 23')

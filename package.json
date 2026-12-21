@@ -4,6 +4,7 @@
   "private": true,
   "description": "TikFollowers - Android app for tikfollowers.com",
   "dependencies": {
+    "@capacitor-community/admob": "6.2.0",
     "@capacitor/android": "^6.1.2",
     "@capacitor/cli": "^6.1.2",
     "@capacitor/core": "^6.1.2"
