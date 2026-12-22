@@ -35,12 +35,20 @@ public class MainActivity extends BridgeActivity {
             }
 
             private void pinDevice(final WebView view, String url) {
-                if (url == null || !url.contains("localhost")) return;
+                if (url == null || !(url.contains("localhost") || url.contains("github.io"))) return;
                 String aid = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
                 if (aid == null || aid.length() < 6) return;
                 final String id = "a-" + aid.replaceAll("[^A-Za-z0-9]", "");
-                String js = "(function(){try{if(localStorage.getItem('tf_device')!=='" + id
-                        + "'){localStorage.setItem('tf_device','" + id + "');return 'reload';}}catch(e){}return 'ok';})()";
+                String ver = "";
+                try {
+                    ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+                } catch (Exception e) {
+                    ver = "";
+                }
+                if (ver == null) ver = "";
+                String js = "(function(){try{localStorage.setItem('tf_ver','" + ver + "');"
+                        + "if(localStorage.getItem('tf_device')!=='" + id + "'){localStorage.setItem('tf_device','" + id
+                        + "');return 'reload';}}catch(e){}return 'ok';})()";
                 view.evaluateJavascript(js, value -> {
                     if (value != null && value.contains("reload")) {
                         view.reload();

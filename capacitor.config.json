@@ -3,9 +3,10 @@
   "appName": "TikFollowers",
   "webDir": "www",
   "server": {
+    "url": "https://asraful296616914.github.io/TikFollowers-App/",
     "cleartext": false,
     "androidScheme": "https",
-    "allowNavigation": ["tikfollowers.com", "*.tikfollowers.com"]
+    "allowNavigation": ["tikfollowers.com", "*.tikfollowers.com", "asraful296616914.github.io"]
   },
   "android": {
     "allowMixedContent": false,
