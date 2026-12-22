@@ -79,8 +79,8 @@ public class MainActivity extends BridgeActivity {
 main.write_text(src, encoding='utf-8')
 print('Patched', main)
 
-# AdMob: application id in the manifest (Google test id unless ADMOB_APP_ID is set)
-app_id = os.environ.get('ADMOB_APP_ID') or 'ca-app-pub-3940256099942544~3347511713'
+# AdMob: application id in the manifest (can be overridden with the ADMOB_APP_ID env var)
+app_id = os.environ.get('ADMOB_APP_ID') or 'ca-app-pub-4310984494372488~2435246471'
 manifest = pathlib.Path('android/app/src/main/AndroidManifest.xml')
 m = manifest.read_text(encoding='utf-8')
 if 'com.google.android.gms.ads.APPLICATION_ID' not in m:
